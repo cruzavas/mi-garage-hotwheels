@@ -8,16 +8,16 @@ export default function Stadistics() {
     const [autos, setAutos] = useState([]);
 
     useEffect(() => {
-        cargarDatos();
+        loadData();
     }, []);
 
-    const cargarDatos = async () => {
-        const { data, error } = await supabase.from("autos").select("*");
+    const loadData = async () => {
+        const { data, error } = await supabase.from("autos").select("*").neq("sold", true);
         if (error) console.error(error);
         else setAutos(data);
     };
 
-    const contarPor = (keyFn) => {
+    const countBy = (keyFn) => {
         const map = {};
         autos.forEach((a) => {
             const key = keyFn(a);
@@ -26,9 +26,9 @@ export default function Stadistics() {
         return Object.entries(map).map(([name, value]) => ({ name, value }));
     };
 
-    const categorias = contarPor((a) => a.categoria);
-    const colecciones = contarPor((a) => a.coleccion.nombre);
-    const porAnio = contarPor((a) => a.anio || "Desconocido");
+    const categorias = countBy((a) => a.categoria);
+    const colecciones = countBy((a) => a.coleccion.nombre);
+    const porAnio = countBy((a) => a.anio || "Desconocido");
 
     return (
         <div className="container mx-auto p-4">

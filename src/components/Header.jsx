@@ -9,6 +9,7 @@ export default function Header({ activo, setActivo }) {
         { texto: "Mi colección", href: "home" },
         { texto: "Estadísticas", href: "estadisticas" },
         { texto: "Favoritos", href: "favoritos" },
+        { texto: "Vendidos", href: "vendidos" },
     ];
 
     return (

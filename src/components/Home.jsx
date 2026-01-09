@@ -9,35 +9,35 @@ import AutoCardSkeleton from "./AutoCardSkeleton";
 
 export default function Home() {
     const [autos, setAutos] = useState([]);
-    const [filtro, setFiltro] = useState({ categoria: "", nuevo: null, anio: "" });
-    const [busqueda, setBusqueda] = useState("");
-    const [autoSeleccionado, setAutoSeleccionado] = useState(null);
-    const [cargando, setCargando] = useState(true);
+    const [filter, setFilter] = useState({ categoria: "", nuevo: null, anio: "" });
+    const [search, setSearch] = useState("");
+    const [autoSelected, setAutoSelected] = useState(null);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        cargarAutos();
+        loadAutos();
     }, []);
 
-    const cargarAutos = async () => {
-        setCargando(true);
+    const loadAutos = async () => {
+        setLoading(true);
         const { data, error } = await supabase.from("autos").select("*").neq("sold", true);
         if (error) console.error(error);
         else setAutos(data);
-        setCargando(false);
+        setLoading(false);
     };
 
-    const eliminarAuto = async (codigo) => {
+    const deleteAuto = async (codigo) => {
         const { error } = await supabase.from("autos").delete().eq("codigo", codigo);
         if (error) console.error(error);
-        else cargarAutos();
+        else loadAutos();
     };
 
-    const filtrarAutos = () => {
+    const filterAutos = () => {
         return autos.filter((auto) => {
-            const coincideBusqueda = auto.modelo.toLowerCase().includes(busqueda.toLowerCase());
-            const coincideCategoria = !filtro.categoria || auto.coleccion.nombre === filtro.categoria;
-            const coincideNuevo = filtro.nuevo === null || auto.coleccion.nuevo === filtro.nuevo;
-            const coincideAnio = !filtro.anio || auto.anio?.toString() === filtro.anio;
+            const coincideBusqueda = auto.modelo.toLowerCase().includes(search.toLowerCase());
+            const coincideCategoria = !filter.categoria || auto.coleccion.nombre === filter.categoria;
+            const coincideNuevo = filter.nuevo === null || auto.coleccion.nuevo === filter.nuevo;
+            const coincideAnio = !filter.anio || auto.anio?.toString() === filter.anio;
             return coincideBusqueda && coincideCategoria && coincideNuevo && coincideAnio;
         });
     };
@@ -45,17 +45,17 @@ export default function Home() {
     return (
         <div className="container mx-auto p-4">
             <div className="flex justify-between items-center mb-4">
-                <SearchBar busqueda={busqueda} setBusqueda={setBusqueda} />
+                <SearchBar busqueda={search} setBusqueda={setSearch} />
             </div>
-            <Filters filtro={filtro} setFiltro={setFiltro} />
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-4">
-                {cargando
+            <Filters filtro={filter} setFiltro={setFilter} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-4 mt-4">
+                {loading
                     ? Array.from({ length: 10 }).map((_, i) => <AutoCardSkeleton key={i} />)
-                    : filtrarAutos().map((auto) => (
-                        <AutoCard key={auto.codigo} auto={auto} onClick={setAutoSeleccionado} />
+                    : filterAutos().map((auto) => (
+                        <AutoCard key={auto.codigo} auto={auto} onClick={setAutoSelected} />
                     ))}
             </div>
-            <AutoModal auto={autoSeleccionado} onClose={() => setAutoSeleccionado(null)} />
+            <AutoModal auto={autoSelected} onClose={() => setAutoSelected(null)} />
             {/* <div className="mt-8">
                   <AutoForm onNuevoAuto={cargarAutos} />
                 </div> */}

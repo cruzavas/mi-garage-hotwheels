@@ -5,21 +5,22 @@ import Home from "./components/Home";
 import Stadistics from "./components/Stadistics";
 import Favorites from "./components/Favorites";
 import Footer from "./components/Footer";
+import Sold from "./components/Sold";
 
 export default function App() {
-  const [modoOscuro, setModoOscuro] = useState(() => {
-    const guardado = localStorage.getItem("modoOscuro");
-    return guardado === "true";
+  const [blackTheme, setBlackTheme] = useState(() => {
+    const saved = localStorage.getItem("blackTheme");
+    return saved === "true";
   });
 
   useEffect(() => {
-    localStorage.setItem("modoOscuro", modoOscuro);
-  }, [modoOscuro]);
+    localStorage.setItem("blackTheme", blackTheme);
+  }, [blackTheme]);
 
   return (
     <Router>
-      <div className={modoOscuro ? "dark bg-gray-900 text-white min-h-screen" : "bg-white text-black min-h-screen"}>
-        <Header activo={modoOscuro} setActivo={setModoOscuro} />
+      <div className={blackTheme ? "dark bg-gray-900 text-white min-h-screen" : "bg-white text-black min-h-screen"}>
+        <Header activo={blackTheme} setActivo={setBlackTheme} />
         {/* 
         <header className="bg-blue-700 dark:bg-blue-900 text-white shadow">
           <div className="container mx-auto px-4 py-4 flex justify-between items-center">
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/estadisticas" element={<Stadistics />} />
           <Route path="/favoritos" element={<Favorites />} />
+          <Route path="/vendidos" element={<Sold />} />
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />
