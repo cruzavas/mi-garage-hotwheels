@@ -33,7 +33,9 @@ export default function Header({ activo, setActivo }) {
 
                 {/* Menú móvil */}
                 <button
-                    className="md:hidden text-gray-700 dark:text-gray-200"
+                    className="md:hidden text-white"
+                    aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+                    aria-expanded={menuAbierto}
                     onClick={() => setMenuAbierto(!menuAbierto)}
                 >
                     {menuAbierto ? <X size={24} /> : <Menu size={24} />}
@@ -53,6 +55,9 @@ export default function Header({ activo, setActivo }) {
                             {link.texto}
                         </a>
                     ))}
+                    <div className="pt-3">
+                        <DarkModeToggle activo={activo} setActivo={setActivo} />
+                    </div>
                 </div>
             )}
         </header>

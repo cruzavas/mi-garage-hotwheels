@@ -34,9 +34,9 @@ export default function Home() {
 
     const filterAutos = () => {
         return autos.filter((auto) => {
-            const coincideBusqueda = auto.modelo.toLowerCase().includes(search.toLowerCase());
-            const coincideCategoria = !filter.categoria || auto.coleccion.nombre === filter.categoria;
-            const coincideNuevo = filter.nuevo === null || auto.coleccion.nuevo === filter.nuevo;
+            const coincideBusqueda = (auto.modelo ?? "").toLowerCase().includes(search.toLowerCase());
+            const coincideCategoria = !filter.categoria || auto.coleccion?.nombre === filter.categoria;
+            const coincideNuevo = filter.nuevo === null || auto.coleccion?.nuevo === filter.nuevo;
             const coincideAnio = !filter.anio || auto.anio?.toString() === filter.anio;
             return coincideBusqueda && coincideCategoria && coincideNuevo && coincideAnio;
         });

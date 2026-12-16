@@ -2,10 +2,10 @@ import React from "react";
 import { Star, StarOff } from "lucide-react";
 
 export default function AutoCard({ auto, onClick }) {
-  const { codigo, modelo, categoria, serie, imagen, coleccion } = auto;
+  const { modelo, categoria, serie, imagen, coleccion } = auto;
 
   return (
-    <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-4 flex flex-col items-center transition hover:scale-105 hover:shadow-xl cursor-pointer"
+    <div className="relative bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-4 flex flex-col items-center transition hover:scale-105 hover:shadow-xl cursor-pointer"
       onClick={() => onClick(auto)}>
       <img
         src={imagen}
@@ -35,6 +35,7 @@ export default function AutoCard({ auto, onClick }) {
         <button
           className="absolute top-2 right-2 text-yellow-400"
           title="Favorito"
+          aria-label={auto.favorito ? "Es favorito" : "No es favorito"}
         >
           {auto.favorito ? <Star fill="currentColor" /> : <StarOff />}
         </button>
