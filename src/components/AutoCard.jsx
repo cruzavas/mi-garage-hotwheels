@@ -10,7 +10,7 @@ export default function AutoCard({ auto, onClick, canEdit = false, onToggleFavor
       <img
         src={imagen}
         alt={modelo}
-        className="w-48 h-48 object-contain mb-4 rounded-lg"
+        className="w-48 h-64 object-contain mb-4 rounded-lg"
       />
       <div className="text-center w-full">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white">

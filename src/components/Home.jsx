@@ -2,11 +2,7 @@ import React, { useMemo, useState } from "react";
 import SearchBar from "./SearchBar";
 import Filters from "./Filters";
 import AutoGallery from "./AutoGallery";
-import useAutos from "../hooks/useAutos";
-
-// Definidos fuera del componente para que sean estables entre renders.
-const onlyActive = (query) => query.or("sold.is.null,sold.eq.false");
-const isActive = (auto) => !auto.sold;
+import useAutos, { onlyActive, isActive } from "../hooks/useAutos";
 
 export default function Home() {
     const { autos, loading, error, actionError, clearActionError, reload, toggleFavorito, toggleSold } =

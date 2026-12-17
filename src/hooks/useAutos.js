@@ -8,6 +8,10 @@ export const autoKey = (auto) => auto.id ?? auto.codigo;
 const matchColumn = (auto) =>
   auto.id !== undefined ? ["id", auto.id] : ["codigo", auto.codigo];
 
+// Filtros reutilizables para la colección activa (no vendidos; incluye sold = NULL).
+export const onlyActive = (query) => query.or("sold.is.null,sold.eq.false");
+export const isActive = (auto) => !auto.sold;
+
 /**
  * Carga autos desde Supabase.
  * @param applyFilter función estable (definida fuera del componente) que recibe la
