@@ -1,11 +1,11 @@
 import React from "react";
 import { Star, StarOff } from "lucide-react";
 
-export default function AutoCard({ auto, onClick }) {
-  const { codigo, modelo, categoria, serie, imagen, coleccion } = auto;
+export default function AutoCard({ auto, onClick, canEdit = false, onToggleFavorito }) {
+  const { modelo, categoria, serie, imagen, coleccion, favorito } = auto;
 
   return (
-    <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-4 flex flex-col items-center transition hover:scale-105 hover:shadow-xl cursor-pointer"
+    <div className="relative bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-4 flex flex-col items-center transition hover:scale-105 hover:shadow-xl cursor-pointer"
       onClick={() => onClick(auto)}>
       <img
         src={imagen}
@@ -31,21 +31,28 @@ export default function AutoCard({ auto, onClick }) {
             </span>
           )}
         </div>
+      </div>
 
+      {/* Con sesión iniciada la estrella es un botón; para visitantes solo marca los favoritos. */}
+      {canEdit ? (
         <button
           className="absolute top-2 right-2 text-yellow-400"
-          title="Favorito"
+          title={favorito ? "Quitar de favoritos" : "Marcar como favorito"}
+          aria-label={favorito ? "Quitar de favoritos" : "Marcar como favorito"}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleFavorito?.(auto);
+          }}
         >
-          {auto.favorito ? <Star fill="currentColor" /> : <StarOff />}
+          {favorito ? <Star fill="currentColor" /> : <StarOff />}
         </button>
-        {/*  <button
-          onClick={() => onDelete(codigo)}
-          className="mt-4 inline-flex items-center gap-1 px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-lg transition"
-        >
-          <Trash2 className="w-4 h-4" />
-          Eliminar
-        </button> */}
-      </div>
+      ) : (
+        favorito && (
+          <span className="absolute top-2 right-2 text-yellow-400" title="Favorito" aria-label="Favorito">
+            <Star fill="currentColor" />
+          </span>
+        )
+      )}
     </div>
   );
 }

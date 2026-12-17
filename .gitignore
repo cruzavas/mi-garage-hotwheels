@@ -38,6 +38,7 @@ yarn-error.log
 # Environment files
 .env
 .env.*
+!.env.example
 
 # Others
 *.swp
@@ -55,3 +56,6 @@ TestResults/
 # Publish
 publish/
 out/
+# Build y despliegue
+dist/
+.vercel

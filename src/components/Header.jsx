@@ -1,9 +1,12 @@
 import React, { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Menu, X, LogIn, LogOut } from "lucide-react";
 import DarkModeToggle from "./DarkModeToggle";
+import { useAuth } from "../context/AuthContext";
 
 export default function Header({ activo, setActivo }) {
     const [menuAbierto, setMenuAbierto] = useState(false);
+    const { user, signOut } = useAuth();
 
     const links = [
         { texto: "Mi colección", href: "home" },
@@ -28,12 +31,29 @@ export default function Header({ activo, setActivo }) {
                             {link.texto}
                         </a>
                     ))}
+                    {user ? (
+                        <button
+                            onClick={signOut}
+                            className="inline-flex items-center gap-1 hover:text-blue-200 transition"
+                        >
+                            <LogOut size={16} /> Salir
+                        </button>
+                    ) : (
+                        <Link
+                            to="/login"
+                            className="inline-flex items-center gap-1 hover:text-blue-200 transition"
+                        >
+                            <LogIn size={16} /> Admin
+                        </Link>
+                    )}
                     <DarkModeToggle activo={activo} setActivo={setActivo} />
                 </nav>
 
                 {/* Menú móvil */}
                 <button
-                    className="md:hidden text-gray-700 dark:text-gray-200"
+                    className="md:hidden text-white"
+                    aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+                    aria-expanded={menuAbierto}
                     onClick={() => setMenuAbierto(!menuAbierto)}
                 >
                     {menuAbierto ? <X size={24} /> : <Menu size={24} />}
@@ -53,6 +73,25 @@ export default function Header({ activo, setActivo }) {
                             {link.texto}
                         </a>
                     ))}
+                    {user ? (
+                        <button
+                            onClick={() => { signOut(); setMenuAbierto(false); }}
+                            className="flex items-center gap-2 py-2 text-gray-700 dark:text-gray-200"
+                        >
+                            <LogOut size={16} /> Salir
+                        </button>
+                    ) : (
+                        <Link
+                            to="/login"
+                            onClick={() => setMenuAbierto(false)}
+                            className="flex items-center gap-2 py-2 text-gray-700 dark:text-gray-200"
+                        >
+                            <LogIn size={16} /> Admin
+                        </Link>
+                    )}
+                    <div className="pt-3">
+                        <DarkModeToggle activo={activo} setActivo={setActivo} />
+                    </div>
                 </div>
             )}
         </header>

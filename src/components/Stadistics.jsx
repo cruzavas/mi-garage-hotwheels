@@ -26,8 +26,8 @@ export default function Stadistics() {
         return Object.entries(map).map(([name, value]) => ({ name, value }));
     };
 
-    const categorias = countBy((a) => a.categoria);
-    const colecciones = countBy((a) => a.coleccion.nombre);
+    const categorias = countBy((a) => a.categoria || "Sin categoría");
+    const colecciones = countBy((a) => a.coleccion?.nombre || "Sin colección");
     const porAnio = countBy((a) => a.anio || "Desconocido");
 
     return (

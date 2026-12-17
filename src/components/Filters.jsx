@@ -3,15 +3,26 @@ import { supabase } from '../supabaseClient';
 
 export default function Filters({ filtro, setFiltro }) {
   const [categories, setCategories] = useState([]);
+  const [years, setYears] = useState([]);
 
   useEffect(() => {
     getCategories();
+    getYears();
   }, []);
 
   const getCategories = async () => {
     const { data, error } = await supabase.from("collections").select("name").neq("is_empty", true);
     if (error) console.error(error);
     else setCategories(data.map(cat => cat.name).sort());
+  };
+
+  const getYears = async () => {
+    const { data, error } = await supabase.from("autos").select("anio");
+    if (error) console.error(error);
+    else {
+      const unique = [...new Set(data.map((a) => a.anio).filter(Boolean))];
+      setYears(unique.sort((a, b) => b - a));
+    }
   };
 
   return (
@@ -55,9 +66,11 @@ export default function Filters({ filtro, setFiltro }) {
         className="rounded-lg border border-gray-300 dark:border-gray-700 px-4 py-2 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
       >
         <option value="">Año</option>
-        <option value="2023">2023</option>
-        <option value="2024">2024</option>
-        <option value="2025">2025</option>
+        {years.map((year) => (
+          <option key={year} value={String(year)}>
+            {year}
+          </option>
+        ))}
       </select>
     </div>
   );
