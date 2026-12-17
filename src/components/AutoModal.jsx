@@ -1,14 +1,53 @@
-import React from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { Tag, Calendar, Package } from "lucide-react";
 
 export default function AutoModal({ auto, onClose, canEdit = false, onToggleFavorito, onToggleSold }) {
+    const open = Boolean(auto);
+    const titleId = useId();
+    const closeRef = useRef(null);
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
+
+    // Al abrir: bloquea el scroll del fondo, enfoca el modal y escucha Escape.
+    // Al cerrar: restaura el scroll y devuelve el foco a donde estaba.
+    useEffect(() => {
+        if (!open) return;
+        const previouslyFocused = document.activeElement;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        closeRef.current?.focus();
+
+        const onKeyDown = (e) => {
+            if (e.key === "Escape") onCloseRef.current();
+        };
+        document.addEventListener("keydown", onKeyDown);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener("keydown", onKeyDown);
+            previouslyFocused?.focus?.();
+        };
+    }, [open]);
+
     if (!auto) return null;
 
     return (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
-            <div className="bg-white dark:bg-gray-900 rounded-lg p-6 w-full max-w-md relative shadow-lg">
+        <div
+            className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+            onClick={(e) => {
+                if (e.target === e.currentTarget) onClose();
+            }}
+        >
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                className="bg-white dark:bg-gray-900 rounded-lg p-6 w-full max-w-md relative shadow-lg max-h-full overflow-y-auto"
+            >
                 <button
+                    ref={closeRef}
                     onClick={onClose}
+                    aria-label="Cerrar"
                     className="absolute top-2 right-2 text-gray-500 hover:text-red-600"
                 >
                     ✕
@@ -17,10 +56,10 @@ export default function AutoModal({ auto, onClose, canEdit = false, onToggleFavo
                 <img
                     src={auto.imagen}
                     alt={auto.modelo}
-                    className="w-full h-64 object-cover rounded-lg shadow-xl ring-2 ring-indigo-500 mb-4"
+                    className="w-full h-64 object-contain bg-gray-100 dark:bg-gray-800 rounded-lg shadow-xl ring-2 ring-indigo-500 mb-4"
                 />
 
-                <h2 className="text-2xl font-bold mb-2">{auto.modelo}</h2>
+                <h2 id={titleId} className="text-2xl font-bold mb-2">{auto.modelo}</h2>
 
                 <div className="flex flex-wrap gap-2 mb-4">
                     {auto.coleccion?.nuevo && (
